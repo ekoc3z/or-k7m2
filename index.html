@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Öcher Runde</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2318262a'/><path d='M6 25V15l5-4 5-7 5 7 5 4v10z' fill='%238fd0ba'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body class="loading">
+<canvas id="c" aria-label="3D view of Aachen"></canvas>
+<div id="fade"></div>
+
+<section id="title">
+  <div class="mark">
+    <p class="over">Aachen, 5 km² of real streets</p>
+    <h1>Öcher<br>Runde</h1>
+    <div id="bar"><i></i></div><p id="stage">Unrolling the map</p>
+    <div class="go"><button id="go" hidden>Drive</button> <button id="walk" class="quiet" hidden>Go on foot</button></div>
+    <p class="keys" hidden id="keys"><span><b>W A S D</b> drive and run</span> <span><b>Space</b> handbrake, jump on foot</span> <span><b>Tab</b> character</span> <span><b>2</b> bike</span> <span><b>E</b> in and out of the car, on and off the bike</span> <span><b>M</b> map</span> <span><b>J</b> race</span> <span><b>Esc</b> menu</span></p>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <div id="street"><span></span></div>
+  <canvas id="map" width="400" height="400" aria-hidden="true"></canvas>
+  <div id="clock"><b></b><span></span></div>
+  <div id="speed"><canvas id="tacho" width="480" height="480" aria-hidden="true"></canvas><div><b>0</b><span>km/h</span></div><em>1</em></div>
+  <div id="fps"></div>
+  <div id="toast" role="status"></div>
+  <div id="ask" role="status"><kbd>E</kbd><span></span></div>
+  <div id="dock"></div>
+  <div id="race" hidden><b></b><em></em><span></span><p><kbd>J</kbd> Leave the race</p></div>
+  <div id="big" aria-hidden="true"></div>
+</div>
+
+<section id="atlas" hidden aria-label="Map">
+  <canvas></canvas>
+  <div class="panel"><p id="a-info"></p><button id="a-go">Take me there</button><button id="a-clear" class="quiet">Clear</button></div>
+  <button id="a-close" class="quiet">Close map</button>
+</section>
+
+<div id="aim" aria-hidden="true"></div>
+<div id="wheel" hidden></div>
+
+<aside id="menu" hidden aria-label="Menu">
+  <h2>Pause</h2>
+  <button id="resume">Back to the game</button>
+  <div id="tale"><h3>Story mode</h3><button id="story">Play the story</button></div>
+  <div id="hands"><h3></h3><dl></dl></div>
+  <div class="row"><button id="ring" class="quiet">Race the ring</button><button id="reset" class="quiet">Put me on a street</button></div>
+  <h3>City</h3>
+  <label>Time of day <output id="o-hour"></output><input type="range" id="hour" min="0" max="24" step="0.1"></label>
+  <label class="check"><input type="checkbox" id="flow" checked> Time passes while you drive</label>
+  <fieldset id="weather"><legend>Weather</legend></fieldset>
+  <fieldset id="season"><legend>Season</legend></fieldset>
+  <fieldset id="traffic"><legend>Traffic</legend></fieldset>
+  <h3>Settings</h3>
+  <label id="loud">Volume <input type="range" id="vol" min="0" max="1" step="0.01" value="0.7"></label>
+  <fieldset id="quality"><legend>Picture</legend></fieldset>
+  <fieldset id="cap"><legend>Frame rate</legend></fieldset>
+  <fieldset id="paint"><legend>Car colour</legend></fieldset>
+  <details><summary>All keys</summary><p><b>In the car:</b> W/S or ↑/↓ gas and brake, hold brake to reverse · A/D or ←/→ steer · Space handbrake · C camera · H horn · N radio station</p><p><b>On foot:</b> W A S D walk · Shift run · Space jump · as the Bahkauv: hold Space and let go for a huge leap · C crouch · click or X punch, in the air: slam down · as the robot: Q take off or drop, hold Space to rise, let go to hover, C down, W A S D move, Shift very fast boost where you look, hold left mouse for the shoulder gun, hold right mouse or Z for the hand beams, X punch · as the Storm rider: Q call the storm axe and take off: W flies where you look, Shift faster, Space up, C down, Q again to drop · right click or Z throws lightning while you hold the axe · as the Roof runner: Q takes the hook out or puts it away · with the hook out hold Space in the air to swing from house to house, every swing in a row is faster, let go to fly on · right click while you swing: chimney boost up over the roofs · otherwise hold right mouse or Z to pull the slingshot back, let go to shoot coal · as the Spring spirit: Q raises or drops the wave · on the wave W A S D to surf, Shift faster, hold Space for the steam jet · hold right mouse or Z for geysers · as the Printen giant: Q rolls up and back · rolled up W A S D to roll, Shift faster, Space hops, roll into a house to go up it · hold right mouse or Z to throw Printen · as the Bronze emperor: Q calls the ghost horse or sends it away · on it W A S D to ride, Shift gallops, Space jumps, keep it held to gallop on through the air · right mouse or Z: a blow with the sword that runs down the street · as the Clockmaker: Q stops time for everyone else, in the car and on the bike too, and lets it run again · F puts gears under his feet or takes them away: with them, Space again in the air steps higher, and held he keeps climbing · right mouse or Z rewinds the car you look at, backwards down the street and through everything there · as the Magnet mechanic: Q pulls cars off the street and lets them float over you · F rides on one of them, Space up, C down, Shift faster, F again to get off · right mouse or Z throws one at the spot you look at, keep it held to throw them all · as the Carnival jester: Q starts a street party, Q again ends it · F gets the spring stilts out or puts them away, hold Space to bound over houses · right mouse or Z fires the confetti cannon · as the Paper person: Q folds the city up in front of you, Q again flattens it, also in the car · F turns into a paper plane and back, Space climbs, C dives, look up or down to steer · right mouse or Z sends a storm of pages down the street · as the Ink artist: Q draws the world as a comic, where every car you touch flies off, sets off the next and makes the houses jump, also in the car, Q again ends it · F takes the brush out or puts it away, then Space dashes where you look, hold it for more · right mouse or Z drops a giant word where you look · as the Living shadow: Q opens a dark pool that swallows cars, Q again spits them out · F glides flat over streets, under cars and up walls, Space jumps out · right mouse or Z: a giant hand out of the street · 1 take the axe or put it away, also in the air · B turn into the Bahkauv and back · hold Tab for the character wheel · the Roof runner and the Bahkauv climb houses: run or leap into one · mouse looks around, click the picture first</p><p><b>On the bike:</b> it waits in front of the China-Restaurant on Jakobstraße, 2 calls it to you · E on and off next to it · W/S gas and brake · A/D steer · Shift boost · Space jump, hold it to glide · ride straight at a house to go up its wall · the mouse looks around, the robot can shoot from it</p><p><b>In the flat behind Karlsgraben 63:</b> E next to a thing uses it: doors, light switches, fridge, wardrobe, couch</p><p><b>Everywhere:</b> E in or out of the car when you stand next to it (the red dot on the map) · M map · J start the race at the green gate, or stop it · V look back · L lights · R next weather · T one hour later · G drone (WASD, mouse, Q/E) · Backspace back on the street · 0 hides or shows fps, CPU and RAM · P hides or shows all displays · Gamepads work too</p><p><b>Story mode:</b> Enter skips a scene, the yellow arrow shows where to go, Esc has the button to leave</p></details>
+  <details><summary>Sources</summary><p>Map: © OpenStreetMap contributors (ODbL). Terrain: Mapterhorn, using Geobasis NRW elevation data. Textures: Poly Haven (CC0). Car: “Car Concept” by Unity Fan, Eric Chadwick and Darmstadt Graphics Group (CC BY 4.0), Khronos glTF Sample Assets. Engine: three.js (MIT). The city is an interpretation, not a survey.</p></details>
+</aside>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

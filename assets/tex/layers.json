@@ -1,0 +1,146 @@
+[
+ {
+  "name": "clean_asphalt",
+  "size": 2.1,
+  "mean": [
+   0.0596,
+   0.0619,
+   0.0622
+  ]
+ },
+ {
+  "name": "asphalt_02",
+  "size": 3.0,
+  "mean": [
+   0.112,
+   0.1104,
+   0.0983
+  ]
+ },
+ {
+  "name": "concrete_pavement_02",
+  "size": 1.8,
+  "mean": [
+   0.2437,
+   0.2026,
+   0.1627
+  ]
+ },
+ {
+  "name": "brick_pavement_02",
+  "size": 2.0,
+  "mean": [
+   0.0846,
+   0.0711,
+   0.0579
+  ]
+ },
+ {
+  "name": "floor_pattern_02",
+  "size": 1.2,
+  "mean": [
+   0.2132,
+   0.1946,
+   0.1665
+  ]
+ },
+ {
+  "name": "granite_tile_04",
+  "size": 2.0,
+  "mean": [
+   0.1675,
+   0.1316,
+   0.0955
+  ]
+ },
+ {
+  "name": "leafy_grass",
+  "size": 2.0,
+  "mean": [
+   0.3199,
+   0.236,
+   0.1062
+  ]
+ },
+ {
+  "name": "forrest_ground_01",
+  "size": 2.0,
+  "mean": [
+   0.292,
+   0.2486,
+   0.1198
+  ]
+ },
+ {
+  "name": "plastered_wall",
+  "size": 2.0,
+  "mean": [
+   0.4356,
+   0.3919,
+   0.3343
+  ]
+ },
+ {
+  "name": "church_bricks_02",
+  "size": 2.0,
+  "mean": [
+   0.249,
+   0.1447,
+   0.0943
+  ]
+ },
+ {
+  "name": "sandstone_blocks_08",
+  "size": 3.0,
+  "mean": [
+   0.3772,
+   0.2893,
+   0.1765
+  ]
+ },
+ {
+  "name": "roof_slates_03",
+  "size": 3.0,
+  "mean": [
+   0.1699,
+   0.1633,
+   0.1439
+  ]
+ },
+ {
+  "name": "grey_roof_tiles",
+  "size": 3.0,
+  "mean": [
+   0.1261,
+   0.1131,
+   0.0791
+  ]
+ },
+ {
+  "name": "roof_09",
+  "size": 4.0,
+  "mean": [
+   0.2552,
+   0.1869,
+   0.1304
+  ]
+ },
+ {
+  "name": "concrete_wall_008",
+  "size": 2.71,
+  "mean": [
+   0.2669,
+   0.2381,
+   0.162
+  ]
+ },
+ {
+  "name": "bitumen",
+  "size": 20.0,
+  "mean": [
+   0.0434,
+   0.0377,
+   0.0349
+  ]
+ }
+]
